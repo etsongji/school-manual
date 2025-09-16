@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신규 전입 교사를 위한 학교생활백서</title>
+    <meta name="description" content="학교 업무 처리를 위한 완벽 가이드">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #2980b9;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+            font-weight: 300;
+        }
+
+        .data-source {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .data-source input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .data-source button {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .data-source button:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: loading 2s infinite;
+        }
+
+        @keyframes loading {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .error {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .success {
+            background: #51cf66;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-2px);
+        }
+
+        .section-header {
+            background: linear-gradient(45deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: linear-gradient(45deg, #34495e, #2c3e50);
+        }
+
+        .section-header h2 {
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.3em;
+            transition: transform 0.3s ease;
+        }
+
+        .section-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+
+        .section-content.active {
+            max-height: 3000px;
+            transition: max-height 0.6s ease-in;
+        }
+
+        .content-inner {
+            padding: 30px;
+        }
+
+        .manual-item {
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 25px;
+            background: #f8f9fa;
+            padding: 20px 25px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .manual-item h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .manual-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .manual-table th {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .manual-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            transition: background 0.3s ease;
+        }
+
+        .manual-table tr:hover td {
+            background: #f1f3f4;
+        }
+
+        .manual-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .manual-list {
+            list-style: none;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .manual-list li {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            position: relative;
+            padding-left: 50px;
+            transition: background 0.3s ease;
+        }
+
+        .manual-list li:hover {
+            background: #f1f3f4;
+        }
+
+        .manual-list li:before {
+            content: "▶";
+            color: #3498db;
+            font-weight: bold;
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .manual-list li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .highlight strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 0.95em;
+            border-left: 4px solid #f39c12;
+        }
+
+        .search-box {
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 35px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .back-btn {
+                position: static;
+                transform: none;
+                display: inline-block;
+                margin-bottom: 15px;
+            }
+            
+            .manual-table {
+                font-size: 14px;
+            }
+
+            .manual-table th,
+            .manual-table td {
+                padding: 10px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-btn">← 홈으로</a>
+            <h1>📚 학교생활백서</h1>
+            <p>학교 업무 처리를 위한 완벽 가이드</p>
+        </div>
+
+        <!-- 검색 기능 -->
+        <div class="search-box">
+            <div style="position: relative;">
+                <input type="text" id="searchInput" placeholder="원하는 내용을 검색하세요... (예: 휴가, 품의서, 공문)">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+
+        <!-- 데이터 소스 설정 -->
+        <div class="data-source">
+            <h3>📊 데이터 소스 설정</h3>
+            <input type="text" id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/1XalcTx7aKIwDMXbJkVSnApCCPzO8H4jo-d3uwfCPr30/edit?usp=sharing">
+            <div>
+                <button onclick="loadFromSheet()">시트에서 불러오기</button>
+                <button onclick="showSample()">샘플 형식 보기</button>
+                <button onclick="useDefault()">기본 데이터 사용</button>
+            </div>
+            <div id="dataStatus"></div>
+        </div>
+
+        <!-- 컨텐츠 영역 -->
+        <div id="content-sections">
+            <div class="loading">
+                데이터를 불러오는 중입니다
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let manualData = {};
+        let allSections = [];
+
+        // 기본 데이터
+        const defaultData = {
+            "기본 업무 처리 방식": {
+                "업무 처리 순서": {
+                    "type": "table",
+                    "headers": ["단계", "내용", "담당자"],
+                    "data": [
+                        ["1단계", "업무 접수 및 검토", "담당 교사"],
+                        ["2단계", "부장 승인", "부장교사"],
+                        ["3단계", "교감 검토", "교감"],
+                        ["4단계", "교장 최종 승인", "교장"]
+                    ]
+                },
+                "일일 업무 체크리스트": {
+                    "type": "list",
+                    "data": [
+                        "출근부 확인 및 결석생 파악",
+                        "하루 일정 확인 (행사, 회의 등)",
+                        "공문 확인 및 처리",
+                        "학급 운영 상황 점검",
+                        "학생 상담 및 생활지도",
+                        "업무 일지 작성"
+                    ]
+                },
+                "업무 우선순위": {
+                    "type": "highlight",
+                    "data": [
+                        "최우선: 학생 안전 관련 업무",
+                        "긴급: 교육청 공문, 학사일정 관련",
+                        "일반: 행정업무, 보고서 작성",
+                        "차후: 연구업무, 자료 정리"
+                    ]
+                }
+            },
+            "복무 결재라인": {
+                "휴가 신청": {
+                    "type": "table",
+                    "headers": ["휴가 종류", "결재라인", "신청 기한"],
+                    "data": [
+                        ["연가 (1일)", "담당교사 → 부장 → 교감", "3일 전"],
+                        ["연가 (2일 이상)", "담당교사 → 부장 → 교감 → 교장", "1주일 전"],
+                        ["병가", "담당교사 → 부장 → 교감 → 교장", "사전 또는 당일"],
+                        ["경조사", "담당교사 → 부장 → 교감 → 교장", "사전 또는 당일"]
+                    ]
+                },
+                "출장 신청": {
+                    "type": "list",
+                    "data": [
+                        "당일 출장: 부장 → 교감",
+                        "1박 2일: 부장 → 교감 → 교장",
+                        "해외 출장: 부장 → 교감 → 교장 → 교육청"
+                    ]
+                },
+                "품의서 결재라인": {
+                    "type": "table",
+                    "headers": ["금액 구간", "결재라인", "비고"],
+                    "data": [
+                        ["10만원 이하", "기안자 → 행정실(협조) → 부장(결재)", "부장 전결사항"],
+                        ["10만원 초과 ~ 50만원 미만", "기안자 → 행정실(협조) → 부장(검토) → 교감(전결)", "교감 전결사항"],
+                        ["50만원 이상", "기안자 → 행정실(협조) → 부장(검토) → 교감(검토) → 교장(결재)", "교장 결재 필요"]
+                    ]
+                },
+                "특별 근무": {
+                    "type": "highlight",
+                    "data": [
+                        "토요일 근무: 부장 승인 필요",
+                        "공휴일 근무: 교감 승인 필요",
+                        "야간 근무: 사전 신고 후 부장 승인"
+                    ]
+                }
+            }
+        };
+
+        // 시트에서 데이터 로드
+        async function loadFromSheet() {
+            const sheetUrl = document.getElementById('sheetUrl').value.trim();
+            if (!sheetUrl) {
+                showStatus('구글 스프레드시트 URL을 입력해주세요.', 'error');
+                return;
+            }
+
+            try {
+                showStatus('데이터를 불러오는 중...', 'loading');
+                
+                const csvUrl = convertToCSVUrl(sheetUrl);
+                const response = await fetch(csvUrl);
+                
+                if (!response.ok) {
+                    throw new Error('시트에 접근할 수 없습니다. 공유 설정을 확인해주세요.');
+                }
+                
+                const csvData = await response.text();
+                const parsedData = parseCSVData(csvData);
+                
+                manualData = parsedData;
+                renderSections();
+                localStorage.setItem('sheetUrl', sheetUrl);
+                localStorage.setItem('manualData', JSON.stringify(manualData));
+                
+                showStatus('데이터를 성공적으로 불러왔습니다!', 'success');
+                
+            } catch (error) {
+                console.error('Error loading data:', error);
+                showStatus('데이터 로드 중 오류가 발생했습니다: ' + error.message, 'error');
+            }
+        }
+
+        function convertToCSVUrl(sheetUrl) {
+            const sheetId = sheetUrl.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+            if (sheetId) {
+                return `https://docs.google.com/spreadsheets/d/${sheetId[1]}/export?format=csv&gid=0`;
+            }
+            throw new Error('올바른 구글 스프레드시트 URL이 아닙니다.');
+        }
+
+        function parseCSVData(csvData) {
+            const lines = csvData.split('\n').filter(line => line.trim());
+            const result = {};
+            
+            let currentSection = '';
+            let currentSubsection = '';
+            let currentType = 'list';
+            let currentData = [];
+            let headers = [];
+            
+            for (let line of lines) {
+                const cells = line.split(',').map(cell => cell.trim().replace(/^"|"$/g, ''));
+                
+                if (cells[0] && cells[0].startsWith('[섹션]')) {
+                    if (currentSection && currentSubsection) {
+                        if (!result[currentSection]) result[currentSection] = {};
+                        result[currentSection][currentSubsection] = {
+                            type: currentType,
+                            headers: currentType === 'table' ? headers : undefined,
+                            data: currentData
+                        };
+                    }
+                    currentSection = cells[0].replace('[섹션]', '').trim();
+                    currentData = [];
+                    headers = [];
+                    currentSubsection = '';
+                } else if (cells[0] && cells[0].startsWith('[하위섹션]')) {
+                    if (currentSection && currentSubsection) {
+                        if (!result[currentSection]) result[currentSection] = {};
+                        result[currentSection][currentSubsection] = {
+                            type: currentType,
+                            headers: currentType === 'table' ? headers : undefined,
+                            data: currentData
+                        };
+                    }
+                    currentSubsection = cells[0].replace('[하위섹션]', '').trim();
+                    currentData = [];
+                    headers = [];
+                } else if (cells[0] && cells[0].startsWith('[타입]')) {
+                    currentType = cells[0].replace('[타입]', '').trim();
+                } else if (cells[0] && cells[0].startsWith('[헤더]')) {
+                    headers = cells.slice(1).filter(cell => cell);
+                } else if (cells[0] && !cells[0].startsWith('[')) {
+                    if (currentType === 'table') {
+                        const row = cells.filter(cell => cell);
+                        if (row.length > 0) currentData.push(row);
+                    } else {
+                        if (cells[0]) currentData.push(cells[0]);
+                    }
+                }
+            }
+            
+            // 마지막 섹션 추가
+            if (currentSection && currentSubsection) {
+                if (!result[currentSection]) result[currentSection] = {};
+                result[currentSection][currentSubsection] = {
+                    type: currentType,
+                    headers: currentType === 'table' ? headers : undefined,
+                    data: currentData
+                };
+            }
+            
+            return Object.keys(result).length > 0 ? result : defaultData;
+        }
+
+        function useDefault() {
+            manualData = { ...defaultData };
+            renderSections();
+            localStorage.removeItem('sheetUrl');
+            document.getElementById('sheetUrl').value = '';
+            showStatus('기본 데이터를 사용합니다.', 'success');
+        }
+
+        function showSample() {
+            const sampleText = `구글 스프레드시트 샘플 형식:
+
+[섹션],기본 업무 처리 방식
+[하위섹션],업무 처리 순서
+[타입],table
+[헤더],단계,내용,담당자
+1단계,업무 접수 및 검토,담당 교사
+2단계,부장 승인,부장교사
+
+[하위섹션],일일 업무 체크리스트
+[타입],list
+출근부 확인 및 결석생 파악
+하루 일정 확인
+
+[섹션],복무 결재라인
+[하위섹션],휴가 신청
+[타입],table
+[헤더],휴가 종류,결재라인,신청 기한
+연가 (1일),담당교사 → 부장 → 교감,3일 전`;
+
+            alert(sampleText);
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('dataStatus');
+            const className = type === 'error' ? 'error' : (type === 'success' ? 'success' : 'loading');
+            statusDiv.innerHTML = `<div class="${className}">${message}</div>`;
+            
+            if (type === 'success' || type === 'error') {
+                setTimeout(() => {
+                    statusDiv.innerHTML = '';
+                }, 3000);
+            }
+        }
+
+        function renderSections() {
+            const contentDiv = document.getElementById('content-sections');
+            contentDiv.innerHTML = '';
+            allSections = [];
+
+            for (const [sectionName, sectionData] of Object.entries(manualData)) {
+                const sectionDiv = createSection(sectionName, sectionData);
+                contentDiv.appendChild(sectionDiv);
+                allSections.push(sectionDiv);
+            }
+        }
+
+        function createSection(sectionName, sectionData) {
+            const sectionDiv = document.createElement('div');
+            sectionDiv.className = 'section';
+            sectionDiv.dataset.sectionName = sectionName.toLowerCase();
+
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'section-header';
+            headerDiv.onclick = () => toggleSection(headerDiv);
+            
+            // 아이콘 설정
+            let icon = '📋';
+            if (sectionName.includes('결재')) icon = '📝';
+            else if (sectionName.includes('공문')) icon = '📄';
+            else if (sectionName.includes('학사')) icon = '📅';
+            else if (sectionName.includes('학생')) icon = '👨‍🎓';
+            else if (sectionName.includes('시설')) icon = '🏢';
+            
+            headerDiv.innerHTML = `
+                <h2>${icon} ${sectionName}</h2>
+                <span class="toggle-icon">▼</span>
+            `;
+
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'section-content';
+
+            const innerDiv = document.createElement('div');
+            innerDiv.className = 'content-inner';
+
+            for (const [itemName, itemData] of Object.entries(sectionData)) {
+                const itemDiv = createManualItem(itemName, itemData);
+                innerDiv.appendChild(itemDiv);
+            }
+
+            contentDiv.appendChild(innerDiv);
+            sectionDiv.appendChild(headerDiv);
+            sectionDiv.appendChild(contentDiv);
+
+            return sectionDiv;
+        }
+
+        function createManualItem(itemName, itemData) {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'manual-item';
+            itemDiv.dataset.itemName = itemName.toLowerCase();
+
+            const titleH3 = document.createElement('h3');
+            titleH3.textContent = itemName;
+            itemDiv.appendChild(titleH3);
+
+            if (itemData.type === 'table') {
+                const table = createTable(itemData.headers, itemData.data);
+                itemDiv.appendChild(table);
+            } else if (itemData.type === 'list') {
+                const list = createList(itemData.data);
+                itemDiv.appendChild(list);
+            } else if (itemData.type === 'highlight') {
+                const highlight = createHighlight(itemData.data);
+                itemDiv.appendChild(highlight);
+            }
+
+            return itemDiv;
+        }
+
+        function createTable(headers, data) {
+            const table = document.createElement('table');
+            table.className = 'manual-table';
+
+            if (headers && headers.length > 0) {
+                const thead = document.createElement('thead');
+                const headerRow = document.createElement('tr');
+                headers.forEach(header => {
+                    const th = document.createElement('th');
+                    th.textContent = header;
+                    headerRow.appendChild(th);
+                });
+                thead.appendChild(headerRow);
+                table.appendChild(thead);
+            }
+
+            const tbody = document.createElement('tbody');
+            data.forEach(row => {
+                const tr = document.createElement('tr');
+                row.forEach(cell => {
+                    const td = document.createElement('td');
+                    td.textContent = cell;
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+
+            return table;
+        }
+
+        function createList(data) {
+            const ul = document.createElement('ul');
+            ul.className = 'manual-list';
+
+            data.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                ul.appendChild(li);
+            });
+
+            return ul;
+        }
+
+        function createHighlight(data) {
+            const div = document.createElement('div');
+            div.className = 'highlight';
+            
+            data.forEach((item, index) => {
+                if (index > 0) div.appendChild(document.createElement('br'));
+                const strong = document.createElement('strong');
+                strong.textContent = item;
+                div.appendChild(strong);
+            });
+
+            return div;
+        }
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+            
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                // 다른 섹션들 닫기
+                document.querySelectorAll('.section-content.active').forEach(item => {
+                    item.classList.remove('active');
+                });
+                document.querySelectorAll('.toggle-icon').forEach(item => {
+                    item.style.transform = 'rotate(0deg)';
+                });
+                
+                // 현재 섹션 열기
+                content.classList.add('active');
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // 검색 기능
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase().trim();
+                
+                if (searchTerm === '') {
+                    // 검색어가 없으면 모든 섹션 표시
+                    allSections.forEach(section => {
+                        section.style.display = 'block';
+                    });
+                    return;
+                }
+                
+                allSections.forEach(section => {
+                    const sectionText = section.textContent.toLowerCase();
+                    if (sectionText.includes(searchTerm)) {
+                        section.style.display = 'block';
+                        // 검색된 섹션 자동으로 열기
+                        const content = section.querySelector('.section-content');
+                        const icon = section.querySelector('.toggle-icon');
+                        content.classList.add('active');
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+            });
+        }
+
+        // 페이지 로드 시 실행
+        document.addEventListener('DOMContentLoaded', function() {
+            // 저장된 URL 복원
+            const savedUrl = localStorage.getItem('sheetUrl');
+            if (savedUrl) {
+                document.getElementById('sheetUrl').value = savedUrl;
+            }
+            
+            // 저장된 데이터가 있으면 사용, 없으면 기본 데이터 사용
+            const savedData = localStorage.getItem('manualData');
+            if (savedData) {
+                try {
+                    manualData = JSON.parse(savedData);
+                } catch (error) {
+                    manualData = { ...defaultData };
+                }
+            } else {
+                manualData = { ...defaultData };
+            }
+            
+            renderSections();
+            setupSearch();
+            
+            // 첫 번째 섹션 자동으로 열기
+            setTimeout(() => {
+                const firstSection = document.querySelector('.section-content');
+                const firstIcon = document.querySelector('.toggle-icon');
+                if (firstSection && firstIcon) {
+                    firstSection.classList.add('active');
+                    firstIcon.style.transform = 'rotate(180deg)';
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>

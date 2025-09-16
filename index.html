@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신규 전입 교사를 위한 학교생활백서</title>
+    <meta name="description" content="신규 전입 교사를 위한 완벽한 학교 업무 가이드">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 50px 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.3em;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(45deg, #27ae60, #229954);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(39, 174, 96, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(255, 255, 255, 0.2);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9em;
+        }
+
+        .update-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .header p {
+                font-size: 1.1em;
+            }
+
+            .btn {
+                padding: 15px 25px;
+                font-size: 1em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏫 학교생활백서</h1>
+            <p>신규 전입 교사를 위한 완벽한 업무 가이드</p>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">📋</span>
+                <div>업무 처리 방식</div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📝</span>
+                <div>결재라인 안내</div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📄</span>
+                <div>공문서 작성법</div>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📅</span>
+                <div>학사일정 관리</div>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="manual.html" class="btn btn-primary">
+                📖 매뉴얼 보기 (최신버전)
+            </a>
+            
+            <a href="admin.html" class="btn btn-secondary">
+                ⚙️ 관리자 페이지
+            </a>
+            
+            <a href="https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit#gid=0" class="btn btn-outline" target="_blank">
+                📊 구글시트로 편집하기
+            </a>
+        </div>
+
+        <div class="update-info">
+            <h3>📡 실시간 업데이트</h3>
+            <p>구글 스프레드시트를 수정하면 웹사이트가 자동으로 업데이트됩니다!</p>
+            <p><strong>마지막 업데이트:</strong> <span id="lastUpdate">로딩 중...</span></p>
+        </div>
+
+        <div class="footer">
+            <p>Made with ❤️ for Teachers | GitHub Pages로 무료 배포</p>
+        </div>
+    </div>
+
+    <script>
+        // 마지막 업데이트 시간 표시
+        document.getElementById('lastUpdate').textContent = new Date().toLocaleString('ko-KR');
+
+        // 구글시트 링크 동적 설정 (실제 시트 ID로 교체 필요)
+        const sheetId = localStorage.getItem('defaultSheetId') || 'YOUR_SHEET_ID';
+        document.querySelector('.btn-outline').href = `https://docs.google.com/spreadsheets/d/${sheetId}/edit#gid=0`;
+    </script>
+</body>
+</html>
